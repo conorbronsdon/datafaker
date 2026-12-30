@@ -1,0 +1,17 @@
+name: fork mac tests
+on:
+  push:
+    branches: [fork-mac]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: macos-15-intel
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0, submodules: false}
+      - uses: actions/setup-java@v4
+        with: {java-version: '17', distribution: temurin}
+      - run: |
+          ./mvnw --batch-mode -q install -Dspotless.ratchetFrom=46a6aaadfcc27f8df1bef08b3befcaa07ed1c3c7 -PnoGpg -Dmaven.javadoc.skip=true --file pom.xml
