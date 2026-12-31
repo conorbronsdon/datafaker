@@ -1,5 +1,0 @@
-en:
-  faker:
-    id_number:
-      valid: "#{IDNumber.valid}"
-      invalid: "#{IDNumber.invalid}"

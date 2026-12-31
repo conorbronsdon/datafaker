@@ -1,0 +1,20 @@
+name: fork-check
+on: {push: {branches: [fork-check]}}
+permissions: {contents: read}
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    name: ${{ matrix.n }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {n: full build, cmd: "./mvnw --batch-mode --no-transfer-progress verify"}
+          - {n: SqlTest, cmd: "./mvnw --batch-mode --no-transfer-progress test -Dtest=SqlTest"}
+          - {n: SqlTest on main's code (must fail), cmd: "git checkout 46a6aaadfcc27f8df1bef08b3befcaa07ed1c3c7 -- src/main && ./mvnw --batch-mode --no-transfer-progress test -Dtest=SqlTest"}
+    steps:
+      - uses: actions/checkout@v5
+        with: {ref: 1b9111a0a2174831df803f17e90596d52ddad3e3, fetch-depth: 0, persist-credentials: false}
+      - uses: actions/setup-java@v5
+        with: {java-version: "21", distribution: temurin}
+      - run: ${{ matrix.cmd }}

@@ -1,6 +1,0 @@
-@NullMarked
-@CheckReturnValue
-package net.datafaker.providers.base;
-
-import com.google.errorprone.annotations.CheckReturnValue;
-import org.jspecify.annotations.NullMarked;

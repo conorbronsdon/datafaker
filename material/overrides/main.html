@@ -1,7 +1,0 @@
-{% extends "base.html" %}
-{% block announce %}
-  {% set version = config.extra.datafaker.version %}
-  <a href="{{ ('releases/' ~ version ~ '/') | url }}">
-    Datafaker {{ version }} is available. Read the release notes.
-  </a>
-{% endblock %}
